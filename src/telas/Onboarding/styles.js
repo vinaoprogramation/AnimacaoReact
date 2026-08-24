@@ -60,5 +60,8 @@ export default StyleSheet.create({
     fontFamily: "Roboto",
     fontSize: 16,
     color: '#FFFFFF',
+  },
+  formularioAnimado:{
+    width: '100%'
   }
 });

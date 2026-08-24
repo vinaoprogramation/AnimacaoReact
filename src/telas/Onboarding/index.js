@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { View, Text, StatusBar, Image, TouchableOpacity } from 'react-native';
+import React, { useRef, useState } from 'react';
+import { View, Text, StatusBar, Image, TouchableOpacity, Animated } from 'react-native';
 import FundoOndulado from '../../componentes/FundoOndulado';
 import { TelaDeFundo } from '../../componentes/TelaDeFundo';
 import { Formulario } from '../../componentes/Formulario';
@@ -9,12 +9,33 @@ export default function Onboarding({ navigation }) {
   const [fazerLogin, setFazerLogin] = useState(false);
   const [altura, setAltura] = useState(250);
 
+  const animcacaoFormulario = useRef(new Animated.Value(0)).current;
+
+  const formularioAnimado = {
+    opacity: animcacaoFormulario,
+    transform:[
+      {
+        translateY:animcacaoFormulario.interpolate({
+            inputRange: [0,1],
+            outputRange: [30, 0]
+        })
+      }
+    ]
+  }
+
   function avancar() {
     if (fazerLogin) {
       navigation.navigate('Principal');
     } else {
       setAltura(400);
       setFazerLogin(true);
+      Animated.timing(animcacaoFormulario,{
+          toValue: 1,
+          duration: 700,
+          useNativeDriver: true,
+        }
+      ).start();
+
     }
   }
 
@@ -43,10 +64,13 @@ export default function Onboarding({ navigation }) {
         <FundoOndulado height={altura}>
           <View style={styles.infoArea}>
             {fazerLogin ?
+            <Animated.View style={[styles.formularioAnimado, formularioAnimado]}>
               <Formulario
                 titulo="Olá! Acesse sua conta"
                 texto="Entre com suas informações para acompanhar os atendimentos da escola."
               />
+              </Animated.View>
+
               :
               <View>
                 <Text style={styles.titulo}>Organize os atendimentos da escola</Text>
